@@ -9,9 +9,10 @@ jobs:
     - name: Compile in PS3 Container
       run: |
         docker run --rm -v "$(pwd):/src" -w /src psl1ght/psl1ght make
-    - name: Upload Finished PKG File
+    - name: Upload Finished BIN File
       uses: actions/upload-artifact@v4
       with:
-        name: PS3-Game-Installer
+        name: PS3-Game-Binary
         path: ./*.bin
+
 
