@@ -1,1 +1,17 @@
+name: Build PS3 Package
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Compile in PS3 Container
+      run: |
+        docker run --rm -v "$(pwd):/src" -w /src psl1ght/psl1ght make
+    - name: Upload Finished PKG File
+      uses: actions/upload-artifact@v4
+      with:
+        name: PS3-Game-Installer
+        path: ./*.bin
 
